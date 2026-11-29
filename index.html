@@ -1121,7 +1121,9 @@ async function makePoster(t){
   const cBottom=FOOT_Y-14, cTop=yb+fs*.2+130; let cw=CHICK.ny?470:560, ch=cw*CHICK.ar; if(ch>cBottom-cTop){ ch=Math.max(380,cBottom-cTop); cw=ch/CHICK.ar; }
   const X=(1080-cw)/2, Y=cBottom-ch;
   if(!put(cl[0],-50,300,430)) { cloud(220,420,330); cloud(880,330,280); cloud(170,cBottom-300,300); cloud(930,cBottom-340,320); cloud(540,cBottom+40,620); }
-  else { put(cl[0],1080-380,-6,420,true); put(cl[1],1080-290,cBottom-400,300); put(cl[2],-70,cBottom-300,440); { const im=cl[3], top=cBottom-150, need=1920-top+12, w=im?Math.max(920,need*im.naturalWidth/im.naturalHeight):920; put(im,540-w/2+20,top,w); } }
+  else { put(cl[0],1080-380,-6,420,true);
+    { const im=cl[3], top=cBottom-150, need=1920-top+12, w=im?Math.max(1070,need*im.naturalWidth/im.naturalHeight):1070; put(im,540-w/2+20,top,w); }
+    put(cl[1],1080-290,cBottom-400,300); put(cl[2],-70,cBottom-300,440); }
   if(DECOR && NY) DECO.cardBack(g);
   g.textBaseline="alphabetic";
   g.fillStyle="rgba(110,59,98,.75)"; g.font="500 30px Manrope"; g.textAlign="center"; g.fillText(CONFIG.sign,540,188);
