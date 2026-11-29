@@ -551,7 +551,7 @@ const LOW = (navigator.hardwareConcurrency||8)<=4 || (navigator.deviceMemory||8)
 const DPR = Math.min(devicePixelRatio||1, LOW?1.25:1.75);
 const pick = a => a[Math.floor(Math.random()*a.length)];
 const wait = ms => new Promise(r=>setTimeout(r,ms));
-const ANALYTICS={ ga4:"", clarity:"" };
+const ANALYTICS={ ga4:"G-WB9NHYSYM5", clarity:"zl9o8cwgal" };
 (function(){
   const add=src=>{ const sc=document.createElement("script"); sc.async=true; sc.src=src; document.head.append(sc); };
   if(ANALYTICS.ga4){ window.dataLayer=window.dataLayer||[]; window.gtag=function(){ dataLayer.push(arguments); };
