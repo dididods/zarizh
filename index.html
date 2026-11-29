@@ -25,7 +25,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .1 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(55vw 45vh at 88% 6%,rgba(255,255,255,.7),transparent 70%),radial-gradient(50vw 50vh at 4% 55%,rgba(255,140,195,.32),transparent 70%),radial-gradient(45vw 40vh at 75% 100%,rgba(255,210,31,.2),transparent 70%);
   background-size:160px,auto,auto,auto;opacity:.95}
 body{
@@ -378,11 +378,6 @@ body:not(.ny) .snowfall, body:not(.ny) .snowcap{display:none}
   .word.cut .top-h,.word.cut .bot-h{animation-duration:.01s}
   .rig{transition:none}
 }
-.cloud-bg{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none;overflow:hidden}
-.cloud-bg img{position:absolute;opacity:var(--o,.22);animation:cloudDrift var(--d,20s) ease-in-out infinite alternate}
-.cloud-bg img.fl{scale:-1 1}
-@keyframes cloudDrift{to{translate:var(--dx,22px) -8px}}
-@media (prefers-reduced-motion:reduce){.cloud-bg img{animation:none}}
 </style>
 <div class="loader" id="intro" role="status" style="--t:3000ms"><img src="v2-chick.webp" alt=""><b>Точу ніж…</b><div class="bar"><i></i></div><p></p></div>
 <main>
@@ -1298,22 +1293,6 @@ else{
     if(!document.hidden && !busy && r.bottom>0 && r.top<innerHeight) FX.shed(r.left+r.width*(.25+Math.random()*.5), r.top+r.height*.15);
     shedLoop();
   }, 6000+Math.random()*6000);
-})();
-(function(){
-  if(!window.CLOUD_BG_PREVIEW) return;
-  const bg=document.createElement("div"); bg.className="cloud-bg"; bg.setAttribute("aria-hidden","true"); document.body.append(bg);
-  const srcs=["cloud-n2.webp","cloud-n3.webp","cloud-n4.webp","cloud-n5.webp","cloud-n1.webp"];
-  let lastH=0;
-  const lay=()=>{ const H=document.documentElement.scrollHeight, W=document.documentElement.clientWidth; if(Math.abs(H-lastH)<40 && bg.childElementCount) return; lastH=H;
-    bg.innerHTML=""; bg.style.height=H+"px"; const mob=W<700, step=mob?380:340; let k=0;
-    for(let y=40; y<H-120; y+=step*(.8+((k*37)%40)/100), k++){
-      const left=k%2===0, inner=k%4>=2, big=k%5===4, w=(mob?(big?230:150):(big?400:250))+((k*53)%60), im=document.createElement("img");
-      im.src=srcs[k%srcs.length]; im.alt=""; im.width=w; im.style.width=w+"px"; im.style.top=y+"px";
-      const off=inner?(mob?.25:.22)*W:-w*(mob?.35:.18);
-      if(left) im.style.left=off+"px"; else { im.style.right=off+"px"; im.className="fl"; }
-      im.style.setProperty("--o",(mob?.5:.55)-(big?.05:0)-(inner?.1:0)); im.style.setProperty("--d",(16+(k*7)%10)+"s"); im.style.setProperty("--dx",(left?1:-1)*(14+(k*11)%16)+"px");
-      bg.append(im); } };
-  addEventListener("load",lay); addEventListener("resize",()=>{ lastH=0; lay(); }); new ResizeObserver(lay).observe(document.body); lay();
 })();
 </script>
 
