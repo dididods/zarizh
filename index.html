@@ -25,7 +25,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .1 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(55vw 45vh at 88% 6%,rgba(255,255,255,.7),transparent 70%),radial-gradient(50vw 50vh at 4% 55%,rgba(255,140,195,.32),transparent 70%),radial-gradient(45vw 40vh at 75% 100%,rgba(255,210,31,.2),transparent 70%);
   background-size:160px,auto,auto,auto;opacity:.95}
 body{
@@ -378,6 +378,11 @@ body:not(.ny) .snowfall, body:not(.ny) .snowcap{display:none}
   .word.cut .top-h,.word.cut .bot-h{animation-duration:.01s}
   .rig{transition:none}
 }
+.cloud-bg{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none;overflow:hidden}
+.cloud-bg img{position:absolute;opacity:var(--o,.22);animation:cloudDrift var(--d,20s) ease-in-out infinite alternate}
+.cloud-bg img.fl{scale:-1 1}
+@keyframes cloudDrift{to{translate:var(--dx,22px) -8px}}
+@media (prefers-reduced-motion:reduce){.cloud-bg img{animation:none}}
 </style>
 <div class="loader" id="intro" role="status" style="--t:3000ms"><img src="v2-chick.webp" alt=""><b>Точу ніж…</b><div class="bar"><i></i></div><p></p></div>
 <main>
@@ -1112,7 +1117,7 @@ async function makePoster(t){
     g.save(); g.shadowColor="rgba(214,90,150,.28)"; g.shadowBlur=w*.12; g.shadowOffsetY=w*.06; g.fillStyle="#FFF4F9";
     g.beginPath(); bumps.forEach(([bx,by,r])=>{ g.moveTo(bx+r,by); g.arc(bx,by,r,0,7); }); g.rect(x-w/2,y-w*.06,w,w*.12); g.fill(); g.restore();
     bumps.forEach(([bx,by,r])=>{ const rg=g.createRadialGradient(bx-r*.35,by-r*.45,r*.1,bx,by,r); rg.addColorStop(0,"#FFFFFF"); rg.addColorStop(.65,"#FFF7FB"); rg.addColorStop(1,"#FFDCEC"); g.fillStyle=rg; g.beginPath(); g.arc(bx,by,r,0,7); g.fill(); }); };
-  const cl=await Promise.all(["cloud-c2.webp","cloud-c3.webp","cloud-c4.webp","cloud-c5.webp"].map(loadC));
+  const cl=await Promise.all(["cloud-n1.webp","cloud-n2.webp","cloud-n3.webp","cloud-n4.webp","cloud-n5.webp"].map(loadC));
   const put=(im,x,y,w,flip)=>{ if(!im) return false; const h=w*im.naturalHeight/im.naturalWidth; g.save(); if(flip){ g.translate(x+w,y); g.scale(-1,1); g.drawImage(im,0,0,w,h); } else g.drawImage(im,x,y,w,h); g.restore(); return true; };
   const W=t.toUpperCase(); let lines=[W]; g.font="900 200px Unbounded";
   if(g.measureText(W).width>960 && W.includes(" ")){ const ws=W.split(" "); let best=null; for(let i=1;i<ws.length;i++){ const a=ws.slice(0,i).join(" "), b=ws.slice(i).join(" "), m=Math.max(g.measureText(a).width,g.measureText(b).width); if(!best||m<best[0]) best=[m,a,b]; } lines=[best[1],best[2]]; }
@@ -1120,10 +1125,11 @@ async function makePoster(t){
   const y0=600+fs*.8, yb=y0+(lines.length-1)*lh;
   const cBottom=FOOT_Y-14, cTop=yb+fs*.2+130; let cw=CHICK.ny?470:560, ch=cw*CHICK.ar; if(ch>cBottom-cTop){ ch=Math.max(380,cBottom-cTop); cw=ch/CHICK.ar; }
   const X=(1080-cw)/2, Y=cBottom-ch;
-  if(!put(cl[0],-50,300,430)) { cloud(220,420,330); cloud(880,330,280); cloud(170,cBottom-300,300); cloud(930,cBottom-340,320); cloud(540,cBottom+40,620); }
-  else { put(cl[0],1080-380,-6,420,true);
-    { const im=cl[3], top=cBottom-150, need=1920-top+12, w=im?Math.max(1070,need*im.naturalWidth/im.naturalHeight):1070; put(im,540-w/2+20,top,w); }
-    put(cl[1],1080-290,cBottom-400,300); put(cl[2],-70,cBottom-300,440); }
+  if(!cl[0]) { cloud(220,420,330); cloud(880,330,280); cloud(170,cBottom-300,300); cloud(930,cBottom-340,320); cloud(540,cBottom+40,620); }
+  else {
+    g.save(); g.globalAlpha=.85; put(cl[2],24,28,330); put(cl[1],736,70,320); g.restore();
+    put(cl[3],12,cBottom-500,400,true); put(cl[4],672,cBottom-540,396);
+    { const w=1020, h=w*cl[0].naturalHeight/cl[0].naturalWidth; put(cl[0],30,Math.min(cBottom-200,1920-h-40),w); } }
   if(DECOR && NY) DECO.cardBack(g);
   g.textBaseline="alphabetic";
   g.fillStyle="rgba(110,59,98,.75)"; g.font="500 30px Manrope"; g.textAlign="center"; g.fillText(CONFIG.sign,540,188);
@@ -1292,6 +1298,22 @@ else{
     if(!document.hidden && !busy && r.bottom>0 && r.top<innerHeight) FX.shed(r.left+r.width*(.25+Math.random()*.5), r.top+r.height*.15);
     shedLoop();
   }, 6000+Math.random()*6000);
+})();
+(function(){
+  if(!window.CLOUD_BG_PREVIEW) return;
+  const bg=document.createElement("div"); bg.className="cloud-bg"; bg.setAttribute("aria-hidden","true"); document.body.append(bg);
+  const srcs=["cloud-n2.webp","cloud-n3.webp","cloud-n4.webp","cloud-n5.webp","cloud-n1.webp"];
+  let lastH=0;
+  const lay=()=>{ const H=document.documentElement.scrollHeight, W=document.documentElement.clientWidth; if(Math.abs(H-lastH)<40 && bg.childElementCount) return; lastH=H;
+    bg.innerHTML=""; bg.style.height=H+"px"; const mob=W<700, step=mob?380:340; let k=0;
+    for(let y=40; y<H-120; y+=step*(.8+((k*37)%40)/100), k++){
+      const left=k%2===0, inner=k%4>=2, big=k%5===4, w=(mob?(big?230:150):(big?400:250))+((k*53)%60), im=document.createElement("img");
+      im.src=srcs[k%srcs.length]; im.alt=""; im.width=w; im.style.width=w+"px"; im.style.top=y+"px";
+      const off=inner?(mob?.25:.22)*W:-w*(mob?.35:.18);
+      if(left) im.style.left=off+"px"; else { im.style.right=off+"px"; im.className="fl"; }
+      im.style.setProperty("--o",(mob?.5:.55)-(big?.05:0)-(inner?.1:0)); im.style.setProperty("--d",(16+(k*7)%10)+"s"); im.style.setProperty("--dx",(left?1:-1)*(14+(k*11)%16)+"px");
+      bg.append(im); } };
+  addEventListener("load",lay); addEventListener("resize",()=>{ lastH=0; lay(); }); new ResizeObserver(lay).observe(document.body); lay();
 })();
 </script>
 
