@@ -241,6 +241,23 @@ h1{font-family:var(--display);font-weight:900;margin:0;line-height:.95;letter-sp
 .build li{list-style:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,246,250,.35)}
 .build li.main{background:var(--hot);border-color:var(--hot);color:#fff}
 .build-note{margin:14px 0 0;font-size:14px;color:rgba(255,246,250,.75);max-width:44ch}
+.pf-link{justify-self:center;width:min(100%,860px);position:relative;display:flex;align-items:center;min-height:92px;padding:16px 22px;overflow:hidden;text-decoration:none;color:var(--ink);
+  background:linear-gradient(160deg,#FFFFFF 0%,var(--paper) 100%);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s, box-shadow .15s}
+.pf-link:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.pf-link:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.pf-link b{position:relative;z-index:2;font-family:var(--display);font-weight:700;font-size:clamp(15px,1.6vw,18px);letter-spacing:-.01em;line-height:1.2;max-width:58%}
+.pf-link b span{color:var(--hot);display:inline-block;transition:transform .2s}
+.pf-link:hover b span{transform:translateX(4px)}
+.pf-shots{position:absolute;right:14px;top:10px;bottom:0;width:min(46%,250px);pointer-events:none}
+.pf-shots img{position:absolute;top:0;width:31%;height:auto;aspect-ratio:240/366;object-fit:cover;object-position:top;border:2px solid var(--ink);border-radius:10px;background:var(--blush);box-shadow:0 6px 14px -6px rgba(42,15,43,.45);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.pf-shots img:nth-child(1){left:2%;transform:rotate(-7deg) translateY(10px)}
+.pf-shots img:nth-child(2){left:34%;transform:rotate(2deg);z-index:1}
+.pf-shots img:nth-child(3){left:66%;transform:rotate(8deg) translateY(12px)}
+.pf-link:hover .pf-shots img:nth-child(1){transform:rotate(-9deg) translateY(2px)}
+.pf-link:hover .pf-shots img:nth-child(2){transform:rotate(1deg) translateY(-6px)}
+.pf-link:hover .pf-shots img:nth-child(3){transform:rotate(10deg) translateY(4px)}
+@media (max-width:520px){.pf-link{padding:14px 18px}.pf-link b{max-width:52%}.pf-shots{right:8px;width:38%}}
+@media (prefers-reduced-motion:reduce){.pf-link,.pf-shots img,.pf-link b span{transition:none}}
 .extras{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:22px}
 .prize-wrap{width:min(100%,860px);filter:drop-shadow(5px 5px 0 var(--ink))}
 .prize-wrap .prize{width:100%}
@@ -491,6 +508,10 @@ body:not(.ny) .snowfall, body:not(.ny) .snowcap{display:none}
         <p class="build-note">Від першої думки до запуску: структура, дизайн, розробка і налаштування.</p>
       </div>
     </div>
+    <a class="pf-link" id="pf" href="https://dididods.github.io/portfolio/" target="_blank" rel="noopener">
+      <b>Подивитись мої проєкти <span>→</span></b>
+      <span class="pf-shots" aria-hidden="true"><img src="pf-buket.webp" alt="" width="240" height="366" loading="lazy" decoding="async"><img src="pf-tobi.webp" alt="" width="240" height="366" loading="lazy" decoding="async"><img src="pf-zaklady.webp" alt="" width="240" height="366" loading="lazy" decoding="async"></span>
+    </a>
     <div class="extras">
       <div class="prize-wrap"><div class="prize">
         <div class="ticket">
@@ -1264,6 +1285,7 @@ $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("sheet").hidd
     if(DECO) setTimeout(()=>DECO.lightUp(), reduce?0:(off?1500:700)); }
   grab.addEventListener("click",run);
 })();
+$("pf").addEventListener("click",()=>track("portfolio_click"));
 ["cta","tg","ig","th"].forEach(id=>$(id).addEventListener("click",()=>track("cta_click",{to:id})));
 $("skip").addEventListener("click",e=>{ e.preventDefault(); track("skip_to_offer"); toOffer(2800); });
 if("IntersectionObserver" in window){ let seen=false; new IntersectionObserver(es=>{ if(!seen && es.some(e=>e.isIntersecting)){ seen=true; track("offer_view",{cuts:sessionCuts}); } },{threshold:.3}).observe($("offer")); }
